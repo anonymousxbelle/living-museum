@@ -440,6 +440,7 @@ async function hydrateImages(){
   if(!image.isConnected||!result?.src)return;
   image.onload=()=>{if(!image.isConnected)return;image.hidden=false;const placeholder=image.parentElement.querySelector('.portrait-placeholder, .work-fallback');if(placeholder)placeholder.hidden=true;const parent=image.closest('.work-art');if(parent){parent.classList.add('has-image');parent.dataset.source=result.source;parent.dataset.title=image.dataset.work; const credit=parent.closest('.work-card').querySelector('.image-credit'); if(credit){credit.href=result.source;credit.textContent=result.credit||('Image credit · '+result.license);credit.hidden=false;}}const portraitLink=image.parentElement.querySelector('.portrait-label');if(portraitLink){portraitLink.hidden=false;portraitLink.href=result.source;portraitLink.textContent='Portrait · '+(result.license||'source')+' ↗';}}
   image.onerror=()=>{image.hidden=true;image.parentElement.querySelector('.work-fallback, .portrait-placeholder')?.removeAttribute('hidden')};
+  image.loading = 'eager';
   image.src=result.src;image.dataset.imageSource=result.source;
  }));
 }
